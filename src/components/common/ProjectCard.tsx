@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Photo } from "@/components/common/Photo";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -37,10 +37,9 @@ export function ProjectCard({
             "from-plasma-700/20 to-ink",
           )}
         />
-        <Image
+        <Photo
           src={project.image}
           alt={project.name}
-          fill
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover opacity-70 mix-blend-luminosity transition-all duration-700 group-hover:scale-105 group-hover:opacity-90 group-hover:mix-blend-normal"
         />

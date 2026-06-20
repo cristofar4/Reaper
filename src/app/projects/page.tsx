@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { PageHero } from "@/components/common/PageHero";
+import { Photo } from "@/components/common/Photo";
 import { Section } from "@/components/common/Section";
 import { SectionLabel } from "@/components/common/SectionLabel";
 import { AnimatedText } from "@/components/common/AnimatedText";
@@ -37,10 +37,9 @@ export default function ProjectsPage() {
           <div className="group relative grid overflow-hidden border border-white/10 lg:grid-cols-2">
             <div className="relative aspect-[16/11] overflow-hidden lg:aspect-auto">
               <div className="absolute inset-0 bg-gradient-to-br from-plasma-700/30 to-ink" />
-              <Image
+              <Photo
                 src={featured.image}
                 alt={featured.name}
-                fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover opacity-70 mix-blend-luminosity transition-transform duration-700 group-hover:scale-105"
                 priority

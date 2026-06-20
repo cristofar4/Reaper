@@ -311,8 +311,13 @@ export default function HeroScene() {
   return (
     <Canvas
       camera={{ position: [0, 1.5, 16], fov: 42 }}
-      dpr={[1, 2]}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      dpr={[1, 1.5]}
+      gl={{
+        antialias: true,
+        alpha: true,
+        powerPreference: "default",
+        failIfMajorPerformanceCaveat: false,
+      }}
       className="!absolute inset-0"
     >
       <fog attach="fog" args={["#06070A", 18, 40]} />

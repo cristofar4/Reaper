@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { Photo } from "@/components/common/Photo";
 import { GALLERY } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -68,10 +68,9 @@ export function GalleryMasonry() {
                 item.gradient,
               )}
             />
-            <Image
+            <Photo
               src={item.image}
               alt={item.title}
-              fill
               sizes="(max-width: 768px) 50vw, 25vw"
               className="object-cover opacity-60 mix-blend-luminosity transition-all duration-700 group-hover:scale-110 group-hover:opacity-90 group-hover:mix-blend-normal"
             />
@@ -145,10 +144,9 @@ export function GalleryMasonry() {
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/10">
                 <div className="absolute inset-0 bg-gradient-to-br from-plasma-700/20 to-ink" />
-                <Image
+                <Photo
                   src={active.image}
                   alt={active.title}
-                  fill
                   sizes="100vw"
                   className="object-cover"
                 />

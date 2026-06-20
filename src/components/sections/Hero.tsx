@@ -7,13 +7,14 @@ import { ArrowRight, Play, ChevronDown } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { useReaperLoaded } from "@/hooks/useReaperLoaded";
+import { useWebGLSupport } from "@/hooks/useWebGLSupport";
 import { MagneticButton } from "@/components/common/MagneticButton";
+import { ErrorBoundary } from "@/components/common/ErrorBoundary";
+import { HeroFallback } from "@/components/three/HeroFallback";
 
 const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
   ssr: false,
-  loading: () => (
-    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(61,240,228,0.12),transparent_60%)]" />
-  ),
+  loading: () => <HeroFallback />,
 });
 
 const HERO_STATS = [
@@ -27,6 +28,7 @@ export function Hero() {
   const root = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const loaded = useReaperLoaded();
+  const webgl = useWebGLSupport();
 
   useIsomorphicLayoutEffect(() => {
     if (!loaded) return;
@@ -80,9 +82,15 @@ export function Hero() {
       ref={root}
       className="relative flex h-[100svh] min-h-[720px] w-full items-center justify-center overflow-hidden"
     >
-      {/* 3D scene */}
+      {/* 3D scene — degrades gracefully to a CSS fallback without WebGL */}
       <div className="absolute inset-0 z-0">
-        <HeroScene />
+        {webgl === true ? (
+          <ErrorBoundary fallback={<HeroFallback />}>
+            <HeroScene />
+          </ErrorBoundary>
+        ) : (
+          <HeroFallback />
+        )}
       </div>
 
       {/* Legibility gradients */}
